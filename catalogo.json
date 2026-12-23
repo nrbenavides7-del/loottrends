@@ -1,0 +1,87 @@
+{
+  "store": {
+    "title": "LootTrends",
+    "handle": "@loot.trends",
+    "whatsapp": "50767486385",
+    "yappy": "6581-3250",
+    "defaultCardLink": ""
+  },
+  "banner": {
+    "tag": "DROP URBANO · PANAMÁ",
+    "headline": "LootTrends",
+    "subtitle": "Gorras urbanas de alta rotación · Todos los precios incluyen envío",
+    "image": "https://i.pinimg.com/1200x/18/0d/19/180d194f4e43e72406f64497d8e808b0.jpg"
+  },
+  "logistics": {
+    "shippingNote": "Envíos por Ferguson o Uno Express. Precio final con envío incluido.",
+    "policyNote": "No se permiten devoluciones. Verifica la guía de tallas antes de pedir."
+  },
+  "products": [
+    {
+      "id": "cap_1",
+      "name": "New Era New York Yankees 'Chrome Black Roses' 9FORTY A-Frame Snapback Chrome/Black",
+      "category": "Drop 01 · Urbana",
+      "price": 25,
+      "status": "Disponible",
+      "image": "https://i.pinimg.com/1200x/17/46/b4/1746b40c045e2559c542ccc9b3f9e939.jpg",
+      "description": "\n- Cierre trasero ajustable (snapback)\n- Logotipos oficiales del equipo bordados\n- Silueta estructurada de 5 paneles\n- Corona de perfil alto con pliegue frontal\n- Visera precurvada\n- Color: Cromo/Negro\n- Estilo: 14456213",
+      "details": "Talla única ajustable (55 – 60 cm) · Strapback metálico",
+      "cardLink": ""
+    },
+    {
+      "id": "cap_2",
+      "name": "Gorra Raised Ink Negra",
+      "category": "Bordado 3D",
+      "price": 28,
+      "status": "Pocas unidades",
+      "image": "",
+      "description": "Acabado estructurado de 6 paneles con bordado 3D tono sobre tono.",
+      "details": "Talla única ajustable (55 – 60 cm) · Snapback clásico",
+      "cardLink": ""
+    },
+    {
+      "id": "cap_3",
+      "name": "Gorra Street Contrast",
+      "category": "Blanco y Negro",
+      "price": 26,
+      "status": "Disponible",
+      "image": "",
+      "description": "Contraste sobrio en blanco y negro con banda interior absorbente para uso diario.",
+      "details": "Talla única ajustable (55 – 60 cm) · Visera precurvada",
+      "cardLink": ""
+    },
+    {
+      "id": "cap_4",
+      "name": "Gorra Charcoal Minimal",
+      "category": "Minimal",
+      "price": 27,
+      "status": "Disponible",
+      "image": "",
+      "description": "Algodón grueso lavado en tono carbón con costuras reforzadas y perfil medio.",
+      "details": "Talla única ajustable (55 – 60 cm) · Cierre trasero oculto",
+      "cardLink": ""
+    },
+    {
+      "id": "cap_5",
+      "name": "Gorra Classic Pop 6P",
+      "category": "Clásica",
+      "price": 25,
+      "status": "Disponible",
+      "image": "",
+      "description": "Silueta clásica limpia pensada para combinar fácilmente con cualquier outfit urbano.",
+      "details": "Talla única ajustable (55 – 60 cm) · Ojales de ventilación",
+      "cardLink": ""
+    },
+    {
+      "id": "cap_6",
+      "name": "Gorra Loot Signature",
+      "category": "Edición Especial",
+      "price": 30,
+      "status": "Pocas unidades",
+      "image": "",
+      "description": "Pieza insignia de LootTrends con bordado frontal de alta densidad y detalles mate.",
+      "details": "Talla única ajustable (55 – 60 cm) · Envío incluido por Ferguson o Uno Express",
+      "cardLink": ""
+    }
+  ]
+}

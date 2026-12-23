@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LootTrends — Tienda Online de Gorras</title>
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#111111',
+            surface: '#FFFFFF',
+            panel: '#F5F5F5',
+            line: '#E5E5E5',
+            muted: '#666666'
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .drawer-transition {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-surface text-ink antialiased selection:bg-ink selection:text-surface">
+
+  <!-- Sticky Header (Strictly View-Only Public Storefront) -->
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2 shrink-0" aria-label="LootTrends inicio">
+        <span class="font-display text-lg sm:text-xl font-bold tracking-tight bg-ink text-surface px-3 py-1 rounded-xl">
+          LootTrends
+        </span>
+        <span class="hidden md:inline-block text-xs font-medium text-muted">@loot.trends</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-muted">
+        <a href="#guia-tallas" class="hover:text-ink transition-colors">Guía de tallas</a>
+        <a href="#catalogo" class="hover:text-ink transition-colors">Catálogo</a>
+        <a href="#detalles" class="hover:text-ink transition-colors">Detalles</a>
+      </nav>
+
+      <!-- Cart Trigger -->
+      <button
+        id="open-cart-btn"
+        type="button"
+        class="relative inline-flex items-center gap-2 bg-ink text-surface hover:bg-neutral-800 transition-colors px-4 py-2 rounded-xl text-sm font-semibold"
+        aria-label="Abrir carrito"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="hidden sm:inline">Carrito</span>
+        <span id="cart-count" class="bg-surface text-ink text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. TikTok-Style Panoramic Banner (Loaded from catalogo.json) -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
+      <div
+        id="hero-banner"
+        class="relative w-full h-52 sm:h-64 md:h-72 rounded-3xl overflow-hidden border border-line bg-ink bg-cover bg-center flex items-end"
+      >
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/15"></div>
+
+        <div class="relative z-10 w-full p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <p class="text-xs font-semibold uppercase tracking-widest text-neutral-300">@loot.trends</p>
+            <h1 id="banner-title" class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-surface leading-none">
+              LootTrends
+            </h1>
+            <p id="banner-subtitle" class="text-xs sm:text-sm text-neutral-200 max-w-md">
+              Gorras urbanas · Todos los precios incluyen envío
+            </p>
+          </div>
+          <a
+            href="#catalogo"
+            class="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-surface text-ink text-xs sm:text-sm font-semibold hover:bg-neutral-200 transition-colors shrink-0"
+          >
+            Ver catálogo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SVG Size Guide (Directly after the banner) -->
+    <section id="guia-tallas" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-6">
+      <div class="bg-panel border border-line rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <div class="w-full md:w-1/2 bg-surface border border-line rounded-2xl p-6 flex items-center justify-center">
+            <svg viewBox="0 0 360 190" class="w-full max-w-[340px] h-auto" role="img" aria-label="Guía de tallas y medidas de gorra">
+              <circle cx="115" cy="95" r="54" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="5 4" />
+              <path d="M58 95 C58 72, 172 72, 172 95" fill="none" stroke="#111111" stroke-width="2.5" />
+              <circle cx="58" cy="95" r="3.5" fill="#111111" />
+              <circle cx="172" cy="95" r="3.5" fill="#111111" />
+              <text x="115" y="64" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="#111111">55 – 60 cm</text>
+              <text x="115" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#666666">Contorno de cabeza</text>
+
+              <g transform="translate(198, 42)">
+                <path d="M22 68 C22 22, 58 8, 96 8 C126 8, 140 28, 142 68 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.5" />
+                <path d="M84 9 C78 30, 78 50, 82 68" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="3 3" />
+                <path d="M22 68 C6 70, 0 74, 2 78 C20 82, 52 78, 72 68 Z" fill="#111111" />
+                <rect x="118" y="54" width="24" height="10" rx="3" fill="#111111" />
+                <text x="82" y="102" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700" fill="#111111">Ajuste Strapback / Snapback</text>
+                <text x="82" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#666666">Talla única ajustable</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="w-full md:w-1/2 space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-muted">Referencia rápida</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight mt-1">Guía de tallas</h2>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Mide el contorno de tu cabeza con una cinta métrica justo por encima de las cejas y orejas. Nuestras gorras cuentan con ajuste trasero <strong class="text-ink">strapback</strong> o <strong class="text-ink">snapback</strong> para adaptarse cómodamente.
+            </p>
+            <div class="grid grid-cols-3 gap-3 pt-1">
+              <div class="bg-surface border border-line rounded-xl p-3 text-center">
+                <p class="text-xs text-muted">Ajuste S/M</p>
+                <p class="font-display font-bold text-sm sm:text-base mt-0.5">55 – 57 cm</p>
+              </div>
+              <div class="bg-surface border border-line rounded-xl p-3 text-center">
+                <p class="text-xs text-muted">Estándar</p>
+                <p class="font-display font-bold text-sm sm:text-base mt-0.5">57 – 59 cm</p>
+              </div>
+              <div class="bg-surface border border-line rounded-xl p-3 text-center">
+                <p class="text-xs text-muted">Amplio</p>
+                <p class="font-display font-bold text-sm sm:text-base mt-0.5">59 – 60 cm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Continuous Catálogo Grid (All caps visible, shipping included) -->
+    <section id="catalogo" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="mb-6">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Catálogo</h2>
+        <p class="text-sm text-muted mt-1">Todas las gorras disponibles. El precio mostrado ya incluye el envío.</p>
+      </div>
+      <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 4. Detalles Section -->
+    <section id="detalles" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 pb-16">
+      <div class="mb-6">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Detalles</h2>
+        <p class="text-sm text-muted mt-1">Información clara de compra, envíos y políticas de LootTrends.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-panel border border-line rounded-2xl p-6 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-ink text-surface flex items-center justify-center font-display font-bold text-sm">1</div>
+          <h3 class="font-display text-lg font-bold">Pago por Yappy o Tarjeta</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Paga por <strong class="text-ink">Yappy</strong> y escribe a nuestro <strong class="text-ink">WhatsApp Business</strong> enviando el producto que deseas, o usa el botón de <strong class="text-ink">pagar con tarjeta</strong> cuando esté habilitado.
+          </p>
+        </div>
+
+        <div class="bg-panel border border-line rounded-2xl p-6 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-ink text-surface flex items-center justify-center font-display font-bold text-sm">2</div>
+          <h3 class="font-display text-lg font-bold">Envíos por Ferguson o Uno Express</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            El envío ya está <strong class="text-ink">incluido en el precio</strong> de cada gorra. Despachamos a través de <strong class="text-ink">Ferguson</strong> o <strong class="text-ink">Uno Express</strong>.
+          </p>
+        </div>
+
+        <div class="bg-panel border border-line rounded-2xl p-6 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-ink text-surface flex items-center justify-center font-display font-bold text-sm">3</div>
+          <h3 class="font-display text-lg font-bold">Sin devoluciones</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            <strong class="text-ink">No se permiten devoluciones.</strong> Revisa bien la guía de tallas, fotos y descripción detallada antes de confirmar tu pedido.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 bg-ink text-surface rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="font-display text-lg font-bold">¿Listo para hacer tu pedido?</p>
+          <p class="text-xs sm:text-sm text-neutral-300 mt-0.5">
+            Atención directa en WhatsApp Business + Yappy: <span id="details-wa-display" class="font-semibold text-surface"></span>
+          </p>
+        </div>
+        <a
+          id="details-wa-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-surface text-ink text-sm font-semibold hover:bg-neutral-200 transition-colors shrink-0"
+        >
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-line bg-surface">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div>
+        <p class="font-display text-lg font-bold">LootTrends</p>
+        <p class="text-xs text-muted">@loot.trends · Envíos por Ferguson o Uno Express</p>
+      </div>
+      <p class="text-xs text-muted">Precios con envío incluido · No se permiten devoluciones</p>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 hidden bg-black/50"></div>
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-surface border-l border-line shadow-2xl flex flex-col drawer-transition translate-x-full"
+    aria-label="Carrito de compras"
+  >
+    <div class="p-5 border-b border-line flex items-center justify-between">
+      <div>
+        <h2 class="font-display text-xl font-bold">Tu Carrito</h2>
+        <p class="text-xs text-muted">Todos los precios incluyen envío</p>
+      </div>
+      <button id="close-cart-btn" type="button" class="p-2 rounded-xl hover:bg-panel font-bold" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-line bg-panel space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-muted">Total (envío incluido)</span>
+        <span id="cart-total" class="font-display text-2xl font-bold">$0.00</span>
+      </div>
+      <textarea
+        id="wa-message-box"
+        rows="4"
+        readonly
+        class="w-full rounded-xl border border-line bg-surface p-3 text-xs text-ink font-mono focus:outline-none"
+        placeholder="Añade gorras para generar tu mensaje de WhatsApp Business..."
+      ></textarea>
+      <div class="flex flex-col gap-2">
+        <button id="send-wa-cart-btn" type="button" class="w-full bg-ink hover:bg-neutral-800 text-surface font-semibold py-3 rounded-xl text-sm transition-colors">
+          Enviar pedido por WhatsApp (Yappy)
+        </button>
+        <button id="pay-card-cart-btn" type="button" class="w-full border border-ink bg-surface hover:bg-neutral-100 text-ink font-semibold py-2.5 rounded-xl text-sm transition-colors">
+          Pagar con tarjeta
+        </button>
+        <div class="flex gap-2">
+          <button id="copy-wa-btn" type="button" class="flex-1 py-2.5 rounded-xl border border-line bg-surface text-xs font-semibold hover:bg-neutral-100 transition-colors">
+            Copiar mensaje
+          </button>
+          <button id="clear-cart-btn" type="button" class="px-4 py-2.5 rounded-xl border border-line bg-surface text-xs font-semibold hover:bg-neutral-100 transition-colors">
+            Vaciar
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="bg-surface border border-line rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">Detalle del producto</span>
+          <h3 id="modal-name" class="font-display text-2xl font-bold mt-0.5"></h3>
+        </div>
+        <button type="button" id="close-detail-btn" class="p-2 rounded-xl hover:bg-panel font-bold" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div id="modal-media" class="bg-panel border border-line rounded-2xl overflow-hidden flex items-center justify-center min-h-[200px] p-4"></div>
+
+      <div class="space-y-2">
+        <p id="modal-desc" class="text-sm text-muted leading-relaxed"></p>
+        <div class="bg-panel border border-line rounded-xl p-3.5 text-xs text-muted space-y-1">
+          <p><strong class="text-ink">Características:</strong> <span id="modal-features"></span></p>
+          <p><strong class="text-ink">Ajuste:</strong> Talla única ajustable (55 – 60 cm).</p>
+          <p><strong class="text-ink">Envío:</strong> Incluido en el precio (Ferguson o Uno Express). No se permiten devoluciones.</p>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-line space-y-3">
+        <div class="flex items-baseline justify-between">
+          <div>
+            <span class="text-xs text-muted block">Precio final</span>
+            <span id="modal-price" class="font-display text-3xl font-bold"></span>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-panel border border-line">Envío incluido</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-2.5">
+          <button id="modal-add-btn" type="button" class="w-full py-3 rounded-xl bg-ink hover:bg-neutral-800 text-surface text-sm font-semibold transition-colors">
+            Añadir al carrito
+          </button>
+          <button id="modal-wa-btn" type="button" class="w-full py-3 rounded-xl border border-ink bg-surface hover:bg-panel text-ink text-sm font-semibold transition-colors">
+            Yappy + WhatsApp
+          </button>
+        </div>
+        <button id="modal-card-btn" type="button" class="w-full py-2.5 rounded-xl bg-panel border border-line hover:bg-neutral-200 text-ink text-sm font-semibold transition-colors">
+          Pagar con tarjeta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-ink text-surface text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"
+    role="status"
+  ></div>
+
+  <script>
+    const DEFAULT_CATALOG = {
+      banner: {
+        title: 'LootTrends',
+        subtitle: 'Gorras urbanas · Todos los precios incluyen envío',
+        bgImage: ''
+      },
+      whatsapp: '50760000000',
+      cartCardLink: '',
+      products: [
+        {
+          id: 'p1',
+          name: 'Gorra That Hand Negra',
+          price: 25,
+          features: 'Algodón lavado, bordado en relieve, visera curva, ajuste strapback',
+          desc: 'Gorra urbana minimalista en color negro con bordado frontal en relieve. Cómoda para uso diario y con ajuste trasero adaptable.',
+          image: '',
+          cardLink: ''
+        },
+        {
+          id: 'p2',
+          name: 'Gorra Classic Pop',
+          price: 25,
+          features: 'Tela estructurada, parche frontal, ajuste snapback',
+          desc: 'Silueta clásica de 6 paneles con acabado limpio en blanco y negro. Mantiene su forma y ofrece buena ventilación.',
+          image: '',
+          cardLink: ''
+        },
+        {
+          id: 'p3',
+          name: 'Gorra Minimal Shadow',
+          price: 28,
+          features: 'Algodón grueso, costura reforzada, ajuste strapback',
+          desc: 'Diseño sobrio en tono carbón con detalles sutiles. Ideal para combinar con cualquier outfit urbano.',
+          image: '',
+          cardLink: ''
+        },
+        {
+          id: 'p4',
+          name: 'Gorra Street Contrast',
+          price: 26,
+          features: 'Visera curva, bordado lateral, talla única ajustable',
+          desc: 'Contraste clásico blanco y negro con banda interior absorbente para mayor comodidad durante todo el día.',
+          image: '',
+          cardLink: ''
+        },
+        {
+          id: 'p5',
+          name: 'Gorra Urban Panel',
+          price: 27,
+          features: 'Perfil medio, broche metálico mate, fácil ajuste',
+          desc: 'Construcción ligera y resistente con visera precurvada lista para usar desde el primer momento.',
+          image: '',
+          cardLink: ''
+        },
+        {
+          id: 'p6',
+          name: 'Gorra Loot Signature',
+          price: 30,
+          features: 'Edición exclusiva, bordado 3D, cierre trasero reforzado',
+          desc: 'Pieza insignia de LootTrends con bordado frontal de alta densidad y acabados cuidados en cada costura.',
+          image: '',
+          cardLink: ''
+        }
+      ]
+    };
+
+    const CART_KEY = 'loottrends_public_cart_v1';
+    let catalog = structuredClone(DEFAULT_CATALOG);
+    let cart = loadCart();
+    let activeDetailId = null;
+
+    function sanitizeYappyText(value) {
+      return String(value || '').replace(/\byape\b/gi, 'Yappy');
+    }
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = sanitizeYappyText(msg);
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return sanitizeYappyText(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function defaultCapSvg(name) {
+      const label = String(name || 'LT').slice(0, 10).toUpperCase();
+      return `
+        <svg viewBox="0 0 220 120" class="w-full max-w-[180px] h-auto" aria-hidden="true">
+          <ellipse cx="110" cy="106" rx="74" ry="7" fill="#111111" opacity="0.1" />
+          <path d="M38 82 C74 106, 170 104, 198 82 C174 76, 134 74, 98 73 Z" fill="#111111" />
+          <path d="M42 81 C44 36, 76 20, 114 20 C152 20, 178 40, 182 81 C144 74, 82 74, 42 81 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
+          <rect x="74" y="44" width="74" height="22" rx="6" fill="#111111" />
+          <text x="111" y="59" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="8.5">${escapeHtml(label)}</text>
+        </svg>
+      `;
+    }
+
+    function renderMedia(prod, extraClass = '') {
+      if (prod.image) {
+        return `<img src="${escapeHtml(prod.image)}" alt="${escapeHtml(prod.name)}" class="w-full h-48 object-cover rounded-xl ${extraClass}" onerror="this.style.display='none'" />`;
+      }
+      return defaultCapSvg(prod.name);
+    }
+
+    function renderBanner() {
+      const banner = document.getElementById('hero-banner');
+      document.getElementById('banner-title').textContent = sanitizeYappyText(catalog.banner?.title || 'LootTrends');
+      document.getElementById('banner-subtitle').textContent = sanitizeYappyText(catalog.banner?.subtitle || '');
+      if (catalog.banner?.bgImage) {
+        banner.style.backgroundImage = `url("${catalog.banner.bgImage}")`;
+      } else {
+        banner.style.backgroundImage = 'linear-gradient(135deg, #111111 0%, #262626 100%)';
+      }
+    }
+
+    function renderWhatsAppInfo() {
+      const num = String(catalog.whatsapp || '').replace(/\D/g, '') || '50760000000';
+      document.getElementById('details-wa-display').textContent = `+${num}`;
+      const msg = encodeURIComponent('Hola LootTrends, quiero consultar por sus gorras disponibles (pago por Yappy).');
+      document.getElementById('details-wa-link').href = `https://wa.me/${num}?text=${msg}`;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      if (!catalog.products.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-panel border border-line rounded-2xl text-sm text-muted">No hay productos disponibles por el momento.</div>`;
+        return;
+      }
+      grid.innerHTML = catalog.products.map((prod) => `
+        <article class="bg-surface border border-line rounded-3xl p-5 flex flex-col justify-between hover:border-ink/40 transition-colors">
+          <div>
+            <button type="button" onclick="openDetail('${escapeHtml(prod.id)}')" class="w-full bg-panel border border-line rounded-2xl h-52 flex items-center justify-center overflow-hidden p-3 mb-4 hover:bg-neutral-200/60 transition-colors">
+              ${renderMedia(prod)}
+            </button>
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-display text-lg font-bold leading-snug">${escapeHtml(prod.name)}</h3>
+              <span class="font-display text-xl font-bold shrink-0">$${Number(prod.price).toFixed(2)}</span>
+            </div>
+            <p class="text-xs font-medium text-muted mt-1">Envío incluido</p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-line flex gap-2">
+            <button type="button" onclick="openDetail('${escapeHtml(prod.id)}')" class="flex-1 py-2.5 rounded-xl border border-ink bg-surface text-ink text-xs font-semibold hover:bg-panel transition-colors">
+              Ver
+            </button>
+            <button type="button" onclick="addToCart('${escapeHtml(prod.id)}')" class="flex-1 py-2.5 rounded-xl bg-ink text-surface text-xs font-semibold hover:bg-neutral-800 transition-colors">
+              Añadir
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openDetail(id) {
+      const prod = catalog.products.find((p) => p.id === id);
+      if (!prod) return;
+      activeDetailId = id;
+      document.getElementById('modal-name').textContent = sanitizeYappyText(prod.name);
+      document.getElementById('modal-media').innerHTML = renderMedia(prod, 'h-56');
+      document.getElementById('modal-desc').textContent = sanitizeYappyText(prod.desc || '');
+      document.getElementById('modal-features').textContent = sanitizeYappyText(prod.features || 'Talla única ajustable.');
+      document.getElementById('modal-price').textContent = `$${Number(prod.price).toFixed(2)}`;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetail() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addToCart(id) {
+      const prod = catalog.products.find((p) => p.id === id);
+      if (!prod) return;
+      const existing = cart.find((i) => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveCart();
+      renderCart();
+      showToast(`Añadida: ${prod.name}`);
+    }
+
+    function changeCartQty(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function buildWhatsAppOrderText() {
+      if (!cart.length) return '';
+      let total = 0;
+      const lines = cart.map((item) => {
+        const p = catalog.products.find((x) => x.id === item.id);
+        if (!p) return null;
+        const lineTotal = Number(p.price) * item.qty;
+        total += lineTotal;
+        return `- ${item.qty}x ${sanitizeYappyText(p.name)} ($${lineTotal.toFixed(2)})`;
+      }).filter(Boolean);
+
+      return [
+        'Hola LootTrends, quiero hacer este pedido (pago por Yappy):',
+        ...lines,
+        `Total con envío incluido: $${total.toFixed(2)}`,
+        'Envío por Ferguson / Uno Express. Sin devoluciones.'
+      ].join('\n');
+    }
+
+    function renderCart() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cart-count').textContent = String(count);
+
+      const list = document.getElementById('cart-items');
+      const box = document.getElementById('wa-message-box');
+
+      if (!cart.length) {
+        list.innerHTML = '<div class="text-center py-12 text-sm text-muted">Tu carrito está vacío.</div>';
+        document.getElementById('cart-total').textContent = '$0.00';
+        box.value = '';
+        return;
+      }
+
+      let total = 0;
+      list.innerHTML = cart.map((item) => {
+        const prod = catalog.products.find((p) => p.id === item.id);
+        if (!prod) return '';
+        total += Number(prod.price) * item.qty;
+        return `
+          <div class="bg-panel border border-line rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <p class="font-semibold text-sm">${escapeHtml(prod.name)}</p>
+              <p class="text-xs text-muted">$${Number(prod.price).toFixed(2)} c/u · Envío incluido</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="changeCartQty('${escapeHtml(prod.id)}', -1)" class="w-7 h-7 rounded-lg bg-surface border border-line font-bold">−</button>
+              <span class="w-6 text-center text-sm font-semibold">${item.qty}</span>
+              <button type="button" onclick="changeCartQty('${escapeHtml(prod.id)}', 1)" class="w-7 h-7 rounded-lg bg-surface border border-line font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+      box.value = buildWhatsAppOrderText();
+    }
+
+    function openWhatsAppWithText(text) {
+      const num = String(catalog.whatsapp || '').replace(/\D/g, '') || '50760000000';
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(sanitizeYappyText(text))}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openCardLink(url) {
+      const clean = String(url || '').trim();
+      if (clean && /^https?:\/\//i.test(clean)) {
+        window.open(clean, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast('El pago con tarjeta aún no está configurado. Pide por Yappy + WhatsApp.');
+      }
+    }
+
+    function openCart() {
+      document.getElementById('cart-backdrop').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-backdrop').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+    }
+
+    async function loadExternalCatalogIfAvailable() {
+      try {
+        const res = await fetch('./catalogo.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.products)) {
+          catalog = {
+            banner: { ...DEFAULT_CATALOG.banner, ...(data.banner || {}) },
+            whatsapp: data.whatsapp || DEFAULT_CATALOG.whatsapp,
+            cartCardLink: data.cartCardLink || '',
+            products: data.products
+          };
+        }
+      } catch {
+        // Fallback to DEFAULT_CATALOG when hosted standalone
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadExternalCatalogIfAvailable();
+      renderBanner();
+      renderWhatsAppInfo();
+      renderCatalog();
+      renderCart();
+
+      document.getElementById('open-cart-btn').addEventListener('click', openCart);
+      document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+      document.getElementById('cart-backdrop').addEventListener('click', closeCart);
+      document.getElementById('close-detail-btn').addEventListener('click', closeDetail);
+
+      document.getElementById('modal-add-btn').addEventListener('click', () => {
+        if (!activeDetailId) return;
+        addToCart(activeDetailId);
+        closeDetail();
+        openCart();
+      });
+
+      document.getElementById('modal-wa-btn').addEventListener('click', () => {
+        const prod = catalog.products.find((p) => p.id === activeDetailId);
+        if (!prod) return;
+        const text = `Hola LootTrends, quiero pedir este producto (pago por Yappy):\n- 1x ${sanitizeYappyText(prod.name)} ($${Number(prod.price).toFixed(2)} con envío incluido)\nEnvío por Ferguson / Uno Express. Sin devoluciones.`;
+        openWhatsAppWithText(text);
+      });
+
+      document.getElementById('modal-card-btn').addEventListener('click', () => {
+        const prod = catalog.products.find((p) => p.id === activeDetailId);
+        openCardLink(prod?.cardLink || catalog.cartCardLink);
+      });
+
+      document.getElementById('send-wa-cart-btn').addEventListener('click', () => {
+        const text = buildWhatsAppOrderText();
+        if (!text) {
+          showToast('Tu carrito está vacío.');
+          return;
+        }
+        openWhatsAppWithText(text);
+      });
+
+      document.getElementById('pay-card-cart-btn').addEventListener('click', () => {
+        if (!cart.length) {
+          showToast('Tu carrito está vacío.');
+          return;
+        }
+        openCardLink(catalog.cartCardLink);
+      });
+
+      document.getElementById('copy-wa-btn').addEventListener('click', () => {
+        const box = document.getElementById('wa-message-box');
+        if (!box.value.trim()) return;
+        box.select();
+        document.execCommand('copy');
+        showToast('Mensaje copiado.');
+      });
+
+      document.getElementById('clear-cart-btn').addEventListener('click', () => {
+        cart = [];
+        saveCart();
+        renderCart();
+      });
+    });
+  </script>
+</body>
+</html>
